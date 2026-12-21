@@ -45,36 +45,37 @@ EXIT（暂停菜单）    返回游戏主界面
 - 内容为空时无法保存；保存成功会弹窗提示文件路径
 - 反馈文件仅保存在本地，不会上传
 
-## 项目文件说明
 AircraftWar
 ├── AircraftWar.pro          // Qt 项目配置文件
 ├── 头文件
-│   ├── game.h               // 游戏核心逻辑、状态、数据定义
-│   └── gamewidget.h        // 绘图窗口、事件处理头文件
+│   ├── game.h               // 游戏核心逻辑、游戏状态、数据结构定义
+│   └── gamewidget.h        // 游戏窗口类、绘图与键盘事件声明
 ├── 源文件
-│   ├── game.cpp             // 游戏更新逻辑（敌机生成、碰撞、偏移等）
-│   ├── gamewidget.cpp      // 渲染绘制、键盘事件
-│   └── main.cpp             // 程序入口
-├── 界面文件
-│   ├── feedback.ui          // 反馈界面
-│   ├── gamewidget.ui        // 游戏主窗口界面
-│   └── options.ui           // 设置选项界面
-├── 资源 resources.qrc
+│   ├── game.cpp             // 游戏逻辑更新：敌机生成、移动、碰撞检测、分数计算、信标机制
+│   ├── gamewidget.cpp      // 画面渲染绘制、键盘输入事件、UI弹窗交互
+│   └── main.cpp             // 程序入口函数，初始化主窗口，启动程序
+├── 界面 UI 文件
+│   ├── feedback.ui          // 玩家反馈提交界面
+│   ├── gamewidget.ui        // 游戏主窗口基础界面
+│   └── options.ui           // 游戏参数设置面板（难度、移速、射速）
+├── resources.qrc            // Qt 资源清单，打包图片、音频、样式资源
+├── assets                   // 素材资源文件夹
 │   ├── audio                // 音频资源
 │   │   ├── bgm.mp3          // 背景音乐
-│   │   ├── death.wav        // 死亡音效
-│   │   └── explode.wav      // 爆炸音效
-│   ├── art                  // 游戏贴图素材
-│   │   ├── background.png   // 背景图
-│   │   ├── beacon.png       // 提示/标记图
-│   │   ├── border.png       // 边框
-│   │   ├── bullet.png       // 子弹
-│   │   ├── enemy.png        // 敌机
-│   │   ├── hit.png          // 击中爆炸特效
-│   │   └── player.png       // 玩家战机
-│   └── ui
-│       └── theme.qss        // 界面样式表
-└── README.txt               // 项目说明文档
+│   │   ├── death.wav        // 玩家死亡音效
+│   │   └── explode.wav      // 敌机被击毁爆炸音效
+│   └── art                  // 像素美术贴图
+│       ├── background.png   // 星空背景图
+│       ├── beacon.png       // 信标技能贴图
+│       ├── border.png       // 窗口边框
+│       ├── bullet.png       // 子弹贴图
+│       ├── enemy.png        // 敌机贴图
+│       ├── hit.png          // 击中爆炸特效
+│       └── player.png       // 玩家战机贴图
+├── theme.qss                // 全局样式表，统一按钮、文字配色风格
+├── README.txt               // 项目介绍、操作说明文档
+├── screenshots              // 演示截图文件夹（项目展示用）
+└── 按钮说明.txt             // 游戏按键补充说明文档
 
 ## 简单修改示例
 如果你想修改击落敌机得分：
